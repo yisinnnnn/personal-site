@@ -1,0 +1,42 @@
+# 不相关的安装包
+*.exe
+python-3.13.12-amd64.exe
+梯子1Clash.Verge_2.4.6_x64-setup.exe
+
+# 未使用的图片
+1.jpg
+2.jpg
+3.jpg
+4.jpg
+5.jpg
+6.jpg
+7.jpg
+8.png
+9.png
+10.png
+11.png
+12.png
+sfz.jpg
+足球.jpg
+
+# 临时文件
+_check.js
+*.log
+
+# 本地脚本与文档（不部署）
+*.py
+*.ps1
+*.docx
+*.pptx
+~$*
+.uploads/
+.screenshots/
+.trae-html-share-packages/
+背景图候选/
+
+# 指尖花开 bloom 页（本次不部署）
+bloom.html
+css/bloom.css
+js/bloom/
+mediapipe/
+serve.py

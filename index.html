@@ -1,0 +1,1175 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="description" content="陈彬 · Issue N°001 · 个人档案杂志 · 五邑大学2026 · AI训练师">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+<title>陈彬 — Issue N°001 · 个人档案</title>
+
+<!-- ============================================================
+     陈彬 · 在线个人简历 —— 杂志编辑设计风格
+     参考 Awwwards SOTD: Corentin Bernadou Portfolio (2026.03)
+     · 杂志编号系统 (Issue N° / Ref.) + 专栏式叙事
+     · 黑底 + 单一强调色 (琥珀金) 2色调色板
+     · 大幅头像封面 + 梅西/陈奕迅独立专栏
+     · 排版驱动, 克制动画
+     ============================================================ -->
+
+<style>
+/* ===== 0. 重置与变量 ===== */
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#0A0A0A;
+  --bg2:#111;
+  --surface:#141414;
+  --txt:#F5F1E8;
+  --txt2:#9A958A;
+  --txtm:#5A554D;
+  --line:rgba(245,241,232,0.10);
+  --acc:#E8B14A;
+  --acc2:#F5C96A;
+  --font:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",serif;
+  --mono:"SF Mono",Consolas,"Courier New",monospace;
+  --serif:"Times New Roman",Georgia,serif;
+  --maxw:1280px;
+  --ease:cubic-bezier(.22,1,.36,1);
+}
+html{scroll-behavior:smooth;-webkit-tap-highlight-color:transparent}
+body{
+  font-family:var(--font);
+  background:var(--bg);
+  color:var(--txt);
+  line-height:1.6;
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+
+/* 噪点纹理 */
+body::before{
+  content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' /%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.4'/%3E%3C/svg%3E");
+  opacity:0.04;
+}
+/* 背景光晕 */
+body::after{
+  content:'';position:fixed;inset:0;z-index:-2;pointer-events:none;
+  background:radial-gradient(ellipse 70% 50% at 50% 0%,rgba(232,177,74,.06),transparent 60%);
+}
+
+/* ===== 1. 加载页 ===== */
+.loader{position:fixed;inset:0;z-index:10000;background:var(--bg);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:24px;transition:opacity .6s,visibility .6s}
+.loader.hide{opacity:0;visibility:hidden}
+.loader-mark{font-family:var(--serif);font-size:2.5rem;font-weight:400;color:var(--acc);letter-spacing:.05em;font-style:italic}
+.loader-sub{font-family:var(--mono);font-size:.7rem;color:var(--txtm);letter-spacing:3px;text-transform:uppercase}
+.loader-bar{width:180px;height:1px;background:var(--line);overflow:hidden}
+.loader-bar::after{content:'';display:block;width:40%;height:100%;background:var(--acc);animation:load 1.4s var(--ease) infinite}
+@keyframes load{0%{transform:translateX(-100%)}100%{transform:translateX(250%)}}
+
+/* ===== 2. 进度条 ===== */
+.progress{position:fixed;top:0;left:0;height:2px;width:0;background:var(--acc);z-index:1000;transition:width .1s}
+
+/* ===== 3. 导航 ===== */
+.nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:20px 32px;display:flex;justify-content:space-between;align-items:center;background:rgba(10,10,10,.7);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-bottom:1px solid var(--line);transition:transform .4s var(--ease)}
+.nav.hide{transform:translateY(-100%)}
+.nav-logo{font-family:var(--serif);font-size:1.3rem;font-style:italic;color:var(--txt);text-decoration:none;letter-spacing:.02em}
+.nav-logo .acc{color:var(--acc)}
+.nav-meta{font-family:var(--mono);font-size:.68rem;color:var(--txtm);letter-spacing:2px;text-transform:uppercase}
+.nav-menu{display:flex;gap:28px}
+.nav-menu a{color:var(--txt2);text-decoration:none;font-family:var(--mono);font-size:.72rem;letter-spacing:1.5px;text-transform:uppercase;transition:color .2s;position:relative}
+.nav-menu a:hover{color:var(--acc)}
+.nav-menu a::after{content:'';position:absolute;bottom:-4px;left:0;width:0;height:1px;background:var(--acc);transition:width .3s}
+.nav-menu a:hover::after{width:100%}
+.nav-toggle{display:none;background:none;border:none;color:var(--txt);font-size:1.4rem;cursor:pointer}
+@media(max-width:820px){
+  .nav{padding:16px 20px}
+  .nav-meta{display:none}
+  .nav-menu{display:none}
+  .nav-toggle{display:block}
+}
+
+/* ===== 4. 通用 ===== */
+.section{padding:100px 32px;position:relative}
+.container{max-width:var(--maxw);margin:0 auto}
+.section-head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:60px;gap:24px;flex-wrap:wrap}
+.section-num{font-family:var(--mono);font-size:.72rem;color:var(--acc);letter-spacing:2px;text-transform:uppercase;white-space:nowrap}
+.section-num::before{content:'— '}
+.h-title{font-family:var(--serif);font-size:clamp(2.5rem,7vw,5.5rem);font-weight:400;letter-spacing:-.02em;line-height:.95;font-style:italic}
+.h-title .nm{font-style:normal;font-weight:700}
+.h-meta{font-family:var(--mono);font-size:.68rem;color:var(--txtm);letter-spacing:1.5px;text-align:right;white-space:nowrap}
+.h-meta div{margin-bottom:4px}
+.h-meta .ref{color:var(--acc)}
+
+/* 滚动揭示 */
+.reveal{opacity:0;transform:translateY(40px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.reveal.in{opacity:1;transform:translateY(0)}
+.reveal.d1{transition-delay:.1s}
+.reveal.d2{transition-delay:.2s}
+.reveal.d3{transition-delay:.3s}
+
+/* ===== 4.5 装饰分隔图（纯CSS渐变艺术） ===== */
+.divider-art{height:140px;position:relative;overflow:hidden;background:var(--bg)}
+.divider-art::before{content:'';position:absolute;inset:0;opacity:.55;transition:opacity .6s var(--ease)}
+.divider-art:hover::before{opacity:.8}
+.divider-art::after{content:'';position:absolute;inset:0;background:linear-gradient(to bottom,var(--bg),transparent 20%,transparent 80%,var(--bg)),linear-gradient(to right,var(--bg),transparent 6%,transparent 94%,var(--bg))}
+/* 分隔1：流光金液 */
+.divider-1::before{background:radial-gradient(ellipse 60% 100% at 30% 50%,rgba(232,177,74,.25),transparent 70%),radial-gradient(ellipse 50% 80% at 70% 50%,rgba(245,201,106,.15),transparent 60%),conic-gradient(from 90deg at 50% 50%,transparent,rgba(232,177,74,.06),transparent,rgba(232,177,74,.04),transparent)}
+/* 分隔2：几何金线 */
+.divider-2::before{background:repeating-linear-gradient(45deg,transparent 0,transparent 38px,rgba(232,177,74,.08) 38px,rgba(232,177,74,.08) 39px),repeating-linear-gradient(-45deg,transparent 0,transparent 38px,rgba(232,177,74,.06) 38px,rgba(232,177,74,.06) 39px),radial-gradient(ellipse 70% 100% at 50% 50%,rgba(232,177,74,.1),transparent)}
+/* 分隔3：声波频率 */
+.divider-3::before{background:repeating-linear-gradient(90deg,transparent 0,transparent 20px,rgba(232,177,74,.1) 20px,rgba(232,177,74,.1) 21px,transparent 21px,transparent 40px,rgba(232,177,74,.05) 40px,rgba(232,177,74,.05) 42px),radial-gradient(ellipse 50% 80% at 50% 50%,rgba(232,177,74,.12),transparent 70%)}
+/* 分隔4：金属质感 */
+.divider-4::before{background:linear-gradient(135deg,rgba(232,177,74,.08) 0%,transparent 20%,rgba(232,177,74,.15) 35%,transparent 50%,rgba(245,201,106,.1) 65%,transparent 80%,rgba(232,177,74,.06) 100%),repeating-linear-gradient(90deg,transparent 0,transparent 3px,rgba(232,177,74,.03) 3px,rgba(232,177,74,.03) 4px)}
+
+/* ===== 5. 封面 Hero ===== */
+.cover{min-height:100vh;display:grid;grid-template-columns:1fr 1fr;align-items:stretch;position:relative;background:radial-gradient(ellipse 50% 70% at 20% 50%,rgba(232,177,74,.06),transparent 60%),radial-gradient(ellipse 40% 60% at 80% 30%,rgba(245,201,106,.04),transparent 50%),conic-gradient(from 180deg at 50% 100%,transparent,rgba(232,177,74,.03),transparent 40%,rgba(232,177,74,.02),transparent)}
+.cover-left{padding:120px 32px 40px;display:flex;flex-direction:column;justify-content:space-between;border-right:1px solid var(--line)}
+.cover-top{display:flex;justify-content:space-between;font-family:var(--mono);font-size:.68rem;color:var(--txtm);letter-spacing:2px;text-transform:uppercase}
+.cover-top .acc{color:var(--acc)}
+.cover-title{margin:auto 0}
+.cover-issue{font-family:var(--mono);font-size:.72rem;color:var(--acc);letter-spacing:3px;text-transform:uppercase;margin-bottom:24px}
+.cover-h1{font-family:var(--serif);font-size:clamp(3.5rem,11vw,9rem);font-weight:700;letter-spacing:-.04em;line-height:.85;margin-bottom:8px}
+.cover-h1 .it{font-style:italic;font-weight:400;color:var(--acc)}
+.cover-sub{font-family:var(--serif);font-size:clamp(1.1rem,2.5vw,1.6rem);font-style:italic;color:var(--txt2);margin-top:16px;font-weight:400}
+.cover-tagline{font-family:var(--mono);font-size:.78rem;color:var(--txt2);letter-spacing:1px;margin-top:32px;max-width:380px;line-height:1.7}
+.cover-tagline strong{color:var(--acc)}
+.cover-bottom{display:flex;justify-content:space-between;align-items:flex-end;font-family:var(--mono);font-size:.66rem;color:var(--txtm);letter-spacing:1.5px;text-transform:uppercase}
+.cover-right{position:relative;overflow:hidden;background:transparent}
+.cover-portrait{width:100%;height:100%;object-fit:cover;filter:grayscale(30%) contrast(1.05);transition:filter .6s}
+.cover-right:hover .cover-portrait{filter:grayscale(0%) contrast(1)}
+.cover-right::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,transparent 60%,rgba(10,10,10,.6));pointer-events:none}
+.cover-label{position:absolute;bottom:32px;right:32px;font-family:var(--mono);font-size:.66rem;color:var(--txt);letter-spacing:1.5px;text-transform:uppercase;text-align:right;z-index:2}
+.cover-label .acc{color:var(--acc)}
+
+@media(max-width:820px){
+  .cover{grid-template-columns:1fr;min-height:auto}
+  .cover-left{padding:100px 24px 40px;border-right:none;border-bottom:1px solid var(--line)}
+  .cover-right{height:60vh}
+}
+
+/* ===== 6. 编辑前言 ===== */
+.editorial{padding:100px 32px;border-bottom:1px solid var(--line)}
+.editorial-grid{display:grid;grid-template-columns:200px 1fr;gap:60px;max-width:var(--maxw);margin:0 auto}
+.editorial-label{font-family:var(--mono);font-size:.7rem;color:var(--acc);letter-spacing:2px;text-transform:uppercase}
+.editorial-text{font-family:var(--serif);font-size:clamp(1.2rem,2.8vw,1.8rem);line-height:1.5;color:var(--txt);font-weight:400}
+.editorial-text .it{font-style:italic;color:var(--acc)}
+.editorial-text .nm{font-weight:700}
+.editorial-sig{margin-top:32px;font-family:var(--mono);font-size:.72rem;color:var(--txtm);letter-spacing:1px}
+@media(max-width:820px){.editorial-grid{grid-template-columns:1fr;gap:24px}.editorial{padding:60px 24px}}
+
+/* ===== 7. 目录 ===== */
+.toc{padding:80px 32px;border-bottom:1px solid var(--line)}
+.toc-grid{display:grid;grid-template-columns:200px 1fr;gap:60px;max-width:var(--maxw);margin:0 auto}
+.toc-label{font-family:var(--mono);font-size:.7rem;color:var(--acc);letter-spacing:2px;text-transform:uppercase}
+.toc-list{display:flex;flex-direction:column;gap:0}
+.toc-item{display:grid;grid-template-columns:60px 1fr auto;gap:24px;align-items:baseline;padding:18px 0;border-bottom:1px solid var(--line);text-decoration:none;transition:padding .3s var(--ease)}
+.toc-item:last-child{border-bottom:none}
+.toc-item:hover{padding-left:16px}
+.toc-item:hover .toc-title{color:var(--acc)}
+.toc-num{font-family:var(--mono);font-size:.72rem;color:var(--txtm);letter-spacing:1px}
+.toc-title{font-family:var(--serif);font-size:clamp(1.3rem,3vw,2rem);font-style:italic;color:var(--txt);transition:color .3s}
+.toc-title .nm{font-style:normal;font-weight:700}
+.toc-page{font-family:var(--mono);font-size:.72rem;color:var(--txtm)}
+@media(max-width:820px){.toc-grid{grid-template-columns:1fr;gap:24px}.toc{padding:60px 24px}.toc-item{grid-template-columns:40px 1fr auto;gap:12px}}
+
+/* ===== 8. 数据栏 ===== */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--line)}
+.stat{padding:60px 32px;border-right:1px solid var(--line);position:relative}
+.stat:last-child{border-right:none}
+.stat-num{font-family:var(--serif);font-size:clamp(3rem,6vw,5rem);font-weight:700;color:var(--acc);line-height:1;letter-spacing:-.03em;margin-bottom:12px}
+.stat-num .suf{font-size:.4em;color:var(--txt2);font-weight:400}
+.stat-label{font-family:var(--mono);font-size:.66rem;color:var(--txtm);letter-spacing:1.5px;text-transform:uppercase}
+@media(max-width:820px){.stats{grid-template-columns:repeat(2,1fr)}.stat{padding:36px 20px;border-bottom:1px solid var(--line)}.stat:nth-child(2){border-right:none}.stat:nth-child(3),.stat:nth-child(4){border-bottom:none}}
+
+/* ===== 9. 专栏：关于 ===== */
+.col-about{padding:120px 32px}
+.col-about-grid{display:grid;grid-template-columns:1fr 1.5fr;gap:80px;max-width:var(--maxw);margin:0 auto}
+.col-about-img{position:relative}
+.col-about-img img{width:100%;border-radius:4px;filter:grayscale(20%)}
+.col-about-img .caption{margin-top:12px;font-family:var(--mono);font-size:.66rem;color:var(--txtm);letter-spacing:1px;text-transform:uppercase}
+.col-about-text p{font-family:var(--serif);font-size:1.2rem;line-height:1.7;color:var(--txt2);margin-bottom:24px}
+.col-about-text p strong{color:var(--acc);font-weight:700}
+.col-about-text p .nm{color:var(--txt);font-weight:700}
+.col-about-info{margin-top:40px;display:grid;grid-template-columns:1fr 1fr;gap:16px 32px;padding-top:32px;border-top:1px solid var(--line)}
+.info-row{display:flex;flex-direction:column;gap:4px}
+.info-row .k{font-family:var(--mono);font-size:.64rem;color:var(--txtm);letter-spacing:1.5px;text-transform:uppercase}
+.info-row .v{font-family:var(--mono);font-size:.86rem;color:var(--txt)}
+.info-row .v a{color:var(--txt);text-decoration:none;border-bottom:1px solid transparent;transition:border .2s}
+.info-row .v a:hover{border-bottom-color:var(--acc)}
+@media(max-width:820px){.col-about{padding:60px 24px}.col-about-grid{grid-template-columns:1fr;gap:40px}.col-about-info{grid-template-columns:1fr}}
+
+/* ===== 10. 专栏：技能 ===== */
+.col-skills{padding:120px 32px;border-top:1px solid var(--line)}
+.skills-list{max-width:var(--maxw);margin:0 auto;display:flex;flex-direction:column}
+.skill-row{display:grid;grid-template-columns:60px 1fr 120px 80px;gap:32px;align-items:center;padding:28px 0;border-bottom:1px solid var(--line);transition:padding .3s var(--ease)}
+.skill-row:hover{padding-left:16px}
+.skill-row:hover .skill-name{color:var(--acc)}
+.skill-no{font-family:var(--mono);font-size:.72rem;color:var(--txtm);letter-spacing:1px}
+.skill-name{font-family:var(--serif);font-size:clamp(1.5rem,4vw,2.5rem);font-style:italic;color:var(--txt);transition:color .3s;letter-spacing:-.01em}
+.skill-name .nm{font-style:normal;font-weight:700}
+.skill-desc{font-family:var(--mono);font-size:.74rem;color:var(--txt2);line-height:1.6}
+.skill-pct{font-family:var(--mono);font-size:1rem;color:var(--acc);font-weight:700;text-align:right}
+@media(max-width:820px){
+  .col-skills{padding:60px 24px}
+  .skill-row{grid-template-columns:40px 1fr;gap:16px;padding:20px 0}
+  .skill-desc,.skill-pct{grid-column:2}
+  .skill-pct{text-align:left;margin-top:8px}
+}
+
+/* ===== 11. 专栏：梅西 ===== */
+.col-messi{padding:140px 32px;background:var(--bg2);border-top:1px solid var(--line);border-bottom:1px solid var(--line);position:relative;overflow:hidden}
+.col-messi-grid{display:grid;grid-template-columns:1fr 1.2fr;gap:80px;max-width:var(--maxw);margin:0 auto;align-items:center}
+.col-messi-text .quote-mark{font-family:var(--serif);font-size:6rem;color:var(--acc);line-height:.5;margin-bottom:24px;font-style:italic}
+.col-messi-quote{font-family:var(--serif);font-size:clamp(1.8rem,4.5vw,3.2rem);font-style:italic;line-height:1.25;color:var(--txt);letter-spacing:-.01em;margin-bottom:32px;font-weight:400}
+.col-messi-quote .nm{font-style:normal;font-weight:700}
+.col-messi-attr{font-family:var(--mono);font-size:.74rem;color:var(--txtm);letter-spacing:2px;text-transform:uppercase;margin-bottom:40px}
+.col-messi-attr .acc{color:var(--acc)}
+.col-messi-body{font-family:var(--serif);font-size:1.05rem;line-height:1.7;color:var(--txt2);max-width:480px}
+.col-messi-body strong{color:var(--acc)}
+/* 梅西画廊 */
+.messi-gallery{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:260px 180px;gap:12px}
+.messi-gallery .pic{position:relative;border-radius:4px;overflow:hidden;cursor:pointer;transition:transform .4s var(--ease)}
+.messi-gallery .pic img{width:100%;height:100%;object-fit:cover;filter:contrast(1.08) saturate(1.05);transition:transform .6s var(--ease),filter .4s}
+.messi-gallery .pic:hover img{transform:scale(1.06);filter:contrast(1.15) saturate(1.2)}
+.messi-gallery .pic::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,transparent 50%,rgba(10,10,10,.75));pointer-events:none;opacity:.7;transition:opacity .3s}
+.messi-gallery .pic:hover::after{opacity:1}
+.messi-gallery .pic .lbl{position:absolute;bottom:14px;left:14px;font-family:var(--mono);font-size:.58rem;color:var(--txt);letter-spacing:1.2px;text-transform:uppercase;z-index:2}
+.messi-gallery .pic .lbl .acc{color:var(--acc)}
+.messi-gallery .pic.p1{grid-column:1/3;grid-row:1/2;aspect-ratio:auto}
+.messi-gallery .pic.p2{grid-column:1/2;grid-row:2/3}
+.messi-gallery .pic.p3{grid-column:2/3;grid-row:2/3}
+@media(max-width:820px){.col-messi{padding:80px 24px}.col-messi-grid{grid-template-columns:1fr;gap:40px}.messi-gallery{grid-template-rows:220px 140px}}
+
+/* ===== 12. 专栏：陈奕迅 ===== */
+.col-eason{padding:140px 32px;position:relative;overflow:hidden}
+.col-eason-grid{max-width:var(--maxw);margin:0 auto;position:relative}
+.col-eason-lyric{font-family:var(--serif);font-size:clamp(2rem,7vw,5rem);font-style:italic;line-height:1.15;color:var(--txt);letter-spacing:-.02em;font-weight:400;text-align:center;max-width:900px;margin:0 auto 40px}
+.col-eason-lyric .nm{font-style:normal;font-weight:700}
+.col-eason-lyric .acc{color:var(--acc)}
+.col-eason-lyric .line{display:block;overflow:hidden}
+.col-eason-lyric .word{display:inline-block;transform:translateY(100%);transition:transform .8s var(--ease)}
+.col-eason-lyric.in .word{transform:translateY(0)}
+.col-eason-lyric .word:nth-child(1){transition-delay:0s}
+.col-eason-lyric .word:nth-child(2){transition-delay:.08s}
+.col-eason-lyric .word:nth-child(3){transition-delay:.16s}
+.col-eason-lyric .word:nth-child(4){transition-delay:.24s}
+.col-eason-lyric .word:nth-child(5){transition-delay:.32s}
+.col-eason-lyric .word:nth-child(6){transition-delay:.40s}
+.col-eason-lyric .word:nth-child(7){transition-delay:.48s}
+.col-eason-lyric .word:nth-child(8){transition-delay:.56s}
+.col-eason-attr{text-align:center;font-family:var(--mono);font-size:.74rem;color:var(--txtm);letter-spacing:2px;text-transform:uppercase}
+.col-eason-attr .acc{color:var(--acc)}
+.col-eason-body{max-width:560px;margin:24px auto 0;font-family:var(--serif);font-size:1.05rem;line-height:1.7;color:var(--txt2);text-align:center}
+.col-eason-body strong{color:var(--acc)}
+/* 陈奕迅画廊 */
+.eason-gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;max-width:var(--maxw);margin:56px auto 0}
+.eason-gallery .pic{position:relative;aspect-ratio:3/4;border-radius:4px;overflow:hidden;cursor:pointer;transition:transform .4s var(--ease)}
+.eason-gallery .pic img{width:100%;height:100%;object-fit:cover;filter:contrast(1.08) saturate(1.05);transition:transform .6s var(--ease),filter .4s}
+.eason-gallery .pic:hover img{transform:scale(1.06);filter:contrast(1.15) saturate(1.2)}
+.eason-gallery .pic::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,transparent 50%,rgba(10,10,10,.78));pointer-events:none;opacity:.75;transition:opacity .3s}
+.eason-gallery .pic:hover::after{opacity:1}
+.eason-gallery .pic .lbl{position:absolute;bottom:14px;left:14px;font-family:var(--mono);font-size:.58rem;color:var(--txt);letter-spacing:1.2px;text-transform:uppercase;z-index:2}
+.eason-gallery .pic .lbl .acc{color:var(--acc)}
+@media(max-width:820px){.col-eason{padding:80px 24px}.eason-gallery{grid-template-columns:1fr 1fr;gap:8px}.eason-gallery .pic:last-child{grid-column:1/3;aspect-ratio:16/9}}
+
+/* ===== 13. 专栏：健身 ===== */
+.col-fit{padding:120px 32px;border-top:1px solid var(--line)}
+.col-fit-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:80px;max-width:var(--maxw);margin:0 auto;align-items:center}
+.col-fit-num{font-family:var(--serif);font-size:clamp(8rem,22vw,18rem);font-weight:700;color:var(--acc);line-height:.85;letter-spacing:-.05em}
+.col-fit-num .unit{font-size:.25em;color:var(--txt2);font-weight:400;font-style:italic}
+.col-fit-text .fit-label{font-family:var(--mono);font-size:.7rem;color:var(--acc);letter-spacing:2px;text-transform:uppercase;margin-bottom:16px}
+.col-fit-text h3{font-family:var(--serif);font-size:clamp(1.8rem,4vw,2.8rem);font-style:italic;color:var(--txt);margin-bottom:24px;font-weight:400;letter-spacing:-.01em}
+.col-fit-text h3 .nm{font-style:normal;font-weight:700}
+.col-fit-text p{font-family:var(--serif);font-size:1.05rem;line-height:1.7;color:var(--txt2);margin-bottom:16px}
+.col-fit-text p strong{color:var(--acc)}
+.col-fit-stats{margin-top:32px;display:flex;gap:32px;padding-top:24px;border-top:1px solid var(--line)}
+.fit-stat{display:flex;flex-direction:column;gap:4px}
+.fit-stat .n{font-family:var(--serif);font-size:1.6rem;font-weight:700;color:var(--txt)}
+.fit-stat .l{font-family:var(--mono);font-size:.62rem;color:var(--txtm);letter-spacing:1px;text-transform:uppercase}
+/* 罗尼·库尔曼画廊 */
+.ronnie-row{margin-top:56px;padding-top:56px;border-top:1px solid var(--line)}
+.ronnie-label{font-family:var(--mono);font-size:.68rem;color:var(--acc);letter-spacing:2px;text-transform:uppercase;margin-bottom:24px;display:flex;align-items:center;gap:12px}
+.ronnie-label::before{content:'';width:32px;height:1px;background:var(--acc)}
+.ronnie-title{font-family:var(--serif);font-size:clamp(1.6rem,3.5vw,2.4rem);font-style:italic;color:var(--txt);margin-bottom:28px;font-weight:400}
+.ronnie-title .nm{font-style:normal;font-weight:700}
+.ronnie-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.ronnie-grid .pic{position:relative;aspect-ratio:3/4;border-radius:4px;overflow:hidden;cursor:pointer;transition:transform .4s var(--ease)}
+.ronnie-grid .pic img{width:100%;height:100%;object-fit:cover;filter:contrast(1.08) saturate(1.05);transition:transform .6s var(--ease),filter .4s}
+.ronnie-grid .pic:hover img{transform:scale(1.06);filter:contrast(1.15) saturate(1.2)}
+.ronnie-grid .pic::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,transparent 50%,rgba(10,10,10,.78));pointer-events:none;opacity:.75;transition:opacity .3s}
+.ronnie-grid .pic:hover::after{opacity:1}
+.ronnie-grid .pic .lbl{position:absolute;bottom:12px;left:12px;font-family:var(--mono);font-size:.54rem;color:var(--txt);letter-spacing:1px;text-transform:uppercase;z-index:2}
+.ronnie-grid .pic .lbl .acc{color:var(--acc)}
+.ronnie-quote{margin-top:36px;font-family:var(--serif);font-size:clamp(1.4rem,3.5vw,2.2rem);font-style:italic;line-height:1.35;color:var(--txt);font-weight:400}
+.ronnie-quote .nm{font-style:normal;font-weight:700}
+.ronnie-quote-attr{margin-top:16px;font-family:var(--mono);font-size:.7rem;color:var(--txtm);letter-spacing:2px;text-transform:uppercase}
+.ronnie-quote-attr .acc{color:var(--acc)}
+@media(max-width:820px){.col-fit{padding:60px 24px}.col-fit-grid{grid-template-columns:1fr;gap:40px}.col-fit-stats{flex-wrap:wrap;gap:20px}.ronnie-grid{grid-template-columns:repeat(2,1fr)}}
+
+/* ===== 14. 专栏：认证 ===== */
+.col-cert{padding:120px 32px;border-top:1px solid var(--line);background:var(--bg2)}
+.cert-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:24px;max-width:var(--maxw);margin:0 auto}
+.cert-card{background:var(--surface);border:1px solid var(--line);border-radius:4px;padding:40px;position:relative;overflow:hidden;transition:all .4s var(--ease)}
+.cert-card::before{content:'';position:absolute;top:0;left:0;width:100%;height:2px;background:var(--acc)}
+.cert-card:hover{transform:translateY(-6px);border-color:var(--acc)}
+.cert-stamp{position:absolute;top:24px;right:24px;font-family:var(--mono);font-size:.6rem;color:var(--acc);letter-spacing:1.5px;text-transform:uppercase;border:1px solid var(--acc);padding:4px 10px;border-radius:2px}
+.cert-no{font-family:var(--mono);font-size:.68rem;color:var(--txtm);letter-spacing:1.5px;margin-bottom:16px}
+.cert-name{font-family:var(--serif);font-size:1.5rem;font-weight:700;color:var(--txt);margin-bottom:8px;letter-spacing:-.01em}
+.cert-issuer{font-family:var(--mono);font-size:.74rem;color:var(--acc);margin-bottom:20px;letter-spacing:1px}
+.cert-desc{font-family:var(--serif);font-size:.95rem;line-height:1.6;color:var(--txt2);margin-bottom:20px}
+.cert-stat{display:flex;justify-content:space-between;padding-top:16px;border-top:1px solid var(--line);font-family:var(--mono);font-size:.7rem}
+.cert-stat .k{color:var(--txtm);letter-spacing:1px}
+.cert-stat .v{color:var(--acc);font-weight:700}
+
+/* ===== 15. 专栏：作品集 ===== */
+.col-work{padding:120px 32px;border-top:1px solid var(--line)}
+.work-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px;max-width:var(--maxw);margin:0 auto}
+.work-item{position:relative;aspect-ratio:4/5;border-radius:4px;overflow:hidden;cursor:pointer;background:var(--surface);border:1px solid var(--line);transition:all .4s var(--ease)}
+.work-item:hover{transform:translateY(-6px);border-color:var(--acc)}
+.work-item img{width:100%;height:100%;object-fit:cover;filter:grayscale(40%) contrast(1.05);transition:all .6s var(--ease)}
+.work-item:hover img{filter:grayscale(0%);transform:scale(1.06)}
+.work-overlay{position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,rgba(10,10,10,.95));display:flex;flex-direction:column;justify-content:flex-end;padding:24px;opacity:0;transition:opacity .3s}
+.work-item:hover .work-overlay{opacity:1}
+.work-overlay .no{font-family:var(--mono);font-size:.64rem;color:var(--acc);letter-spacing:1.5px;margin-bottom:6px}
+.work-overlay .t{font-family:var(--serif);font-size:1.1rem;font-weight:700;color:var(--txt)}
+
+/* 灯箱 */
+.lightbox{position:fixed;inset:0;z-index:9000;background:rgba(5,5,5,.97);backdrop-filter:blur(20px);display:flex;align-items:center;justify-content:center;padding:40px;opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}
+.lightbox.open{opacity:1;visibility:visible}
+.lightbox img{max-width:88vw;max-height:80vh;border-radius:4px;border:1px solid var(--line)}
+.lb-close,.lb-nav{position:absolute;background:var(--surface);border:1px solid var(--line);color:var(--txt);cursor:pointer;border-radius:50%;display:flex;align-items:center;justify-content:center;transition:all .2s}
+.lb-close{top:32px;right:32px;width:44px;height:44px;font-size:1.1rem}
+.lb-nav{top:50%;transform:translateY(-50%);width:48px;height:48px;font-size:1.3rem}
+.lb-nav.prev{left:32px}
+.lb-nav.next{right:32px}
+.lb-close:hover,.lb-nav:hover{background:var(--acc);color:var(--bg);border-color:var(--acc)}
+.lb-caption{position:absolute;bottom:32px;left:50%;transform:translateX(-50%);font-family:var(--mono);font-size:.74rem;color:var(--txt2);background:var(--surface);padding:8px 20px;border-radius:30px;border:1px solid var(--line)}
+
+/* ===== 16. 联系/封底 ===== */
+.colophon{padding:140px 32px 60px;border-top:1px solid var(--line);text-align:center;position:relative;background:radial-gradient(ellipse 60% 80% at 50% 100%,rgba(232,177,74,.1),transparent 60%),radial-gradient(ellipse 40% 50% at 50% 0%,rgba(245,201,106,.04),transparent 50%),var(--bg)}
+.colophon-mark{font-family:var(--mono);font-size:.7rem;color:var(--acc);letter-spacing:3px;text-transform:uppercase;margin-bottom:40px}
+.colophon-title{font-family:var(--serif);font-size:clamp(2.5rem,9vw,6.5rem);font-weight:700;letter-spacing:-.04em;line-height:.95;margin-bottom:40px}
+.colophon-title .it{font-style:italic;font-weight:400;color:var(--acc)}
+.colophon-email{display:inline-block;font-family:var(--mono);font-size:clamp(.9rem,2.5vw,1.3rem);color:var(--txt);text-decoration:none;border-bottom:1px solid var(--acc);padding-bottom:6px;transition:all .3s}
+.colophon-email:hover{color:var(--acc);transform:translateY(-2px)}
+.colophon-info{margin-top:48px;display:flex;flex-wrap:wrap;gap:32px;justify-content:center;font-family:var(--mono);font-size:.76rem;color:var(--txt2)}
+.colophon-info a{color:var(--txt2);text-decoration:none;transition:color .2s}
+.colophon-info a:hover{color:var(--acc)}
+
+/* ===== 17. Footer ===== */
+.footer{padding:32px;border-top:1px solid var(--line);display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;font-family:var(--mono);font-size:.66rem;color:var(--txtm);letter-spacing:1px;position:relative;background:radial-gradient(ellipse 80% 200% at 50% 100%,rgba(232,177,74,.06),transparent 60%),linear-gradient(180deg,var(--bg),#000)}
+.footer div:nth-child(2){text-align:center;font-style:italic;color:var(--txt2)}
+.footer div:nth-child(3){text-align:right}
+@media(max-width:600px){.footer{grid-template-columns:1fr;text-align:center}.footer div{text-align:center!important}}
+
+/* ===== 18. 返回顶部 ===== */
+.back-top{position:fixed;bottom:32px;right:32px;width:48px;height:48px;border-radius:50%;background:var(--acc);color:var(--bg);border:none;cursor:pointer;font-size:1.2rem;opacity:0;transform:translateY(20px);pointer-events:none;transition:all .3s var(--ease);z-index:90;display:flex;align-items:center;justify-content:center;font-weight:700}
+.back-top.show{opacity:1;transform:translateY(0);pointer-events:auto}
+.back-top:hover{transform:translateY(-4px) scale(1.05)}
+
+/* ===== 19. 移动端 ===== */
+@media(max-width:820px){
+  .section{padding:60px 24px}
+  .nav-menu.open{display:flex;position:fixed;top:64px;left:0;right:0;flex-direction:column;background:rgba(10,10,10,.98);backdrop-filter:blur(20px);padding:24px;gap:20px;border-bottom:1px solid var(--line)}
+  .lb-nav.prev{left:12px}
+  .lb-nav.next{right:12px}
+  .lb-close{top:16px;right:16px}
+}
+
+/* ===== 20. 打印 ===== */
+@media print{
+  .loader,.progress,.nav,.back-top,.lightbox{display:none!important}
+  body{background:#fff!important;color:#000!important}
+  body::before,body::after{display:none!important}
+  .section,.cover,.colophon{padding:30px 0!important}
+  .reveal{opacity:1!important;transform:none!important}
+  #particles,#gl-stage,.cursor-dot,.cursor-ring{display:none!important}
+}
+
+/* ===== 21. 粒子场 ===== */
+#particles{position:fixed;inset:0;z-index:-3;pointer-events:none;opacity:.5}
+
+/* ===== 22. 着色器渐变动画 ===== */
+@keyframes shaderShift{
+  0%,100%{transform:translate(0,0) scale(1)}
+  33%{transform:translate(2%,-1%) scale(1.02)}
+  66%{transform:translate(-1%,2%) scale(.99)}
+}
+body::after{animation:shaderShift 25s ease-in-out infinite}
+@keyframes divFlow{
+  0%,100%{background-position:0% 50%,0% 50%,0% 50%}
+  50%{background-position:100% 50%,100% 50%,100% 50%}
+}
+.divider-art::before{animation:shaderShift 18s ease-in-out infinite}
+
+/* ===== 23. 光标跟随 ===== */
+.cursor-dot,.cursor-ring{position:fixed;top:0;left:0;pointer-events:none;z-index:9999;border-radius:50%;mix-blend-mode:difference}
+.cursor-dot{width:6px;height:6px;background:var(--acc);transform:translate(-50%,-50%);transition:width .2s,height .2s}
+.cursor-ring{width:32px;height:32px;border:1px solid rgba(232,177,74,.4);transform:translate(-50%,-50%);transition:width .3s var(--ease),height .3s var(--ease),border-color .3s}
+.cursor-ring.hover{width:56px;height:56px;border-color:var(--acc)}
+@media(max-width:820px){.cursor-dot,.cursor-ring{display:none}}
+
+/* ===== 24. 磁吸 + 增强阴影 ===== */
+.magnetic{transition:transform .3s var(--ease)}
+.pic{box-shadow:0 4px 24px rgba(0,0,0,.4)}
+.pic:hover{box-shadow:0 12px 48px rgba(232,177,74,.12)}
+.cert-card{box-shadow:0 4px 24px rgba(0,0,0,.4);transition:transform .4s var(--ease),box-shadow .4s}
+.cert-card:hover{transform:translateY(-6px);box-shadow:0 16px 48px rgba(232,177,74,.1)}
+.toc-item{transition:transform .3s var(--ease),background .3s}
+.toc-item:hover{transform:translateX(8px)}
+
+/* ===== 25. WebGL 舞台层 ===== */
+#gl-stage{position:fixed;inset:0;z-index:-1;pointer-events:none}
+body.gl-on .cover-portrait{opacity:.15}
+.work-stage{max-width:var(--maxw);margin:0 auto 40px;height:min(46vh,340px)}
+#gl-sculpt{width:100%;height:100%;display:block}
+.work-item,.cert-card{transition:transform .4s var(--ease),box-shadow .4s,border-color .4s}
+@media(max-width:820px){.work-stage{height:200px}}
+
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .reveal{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<!-- 加载页 -->
+<div class="loader" id="loader">
+  <div class="loader-mark">陈彬</div>
+  <div class="loader-bar"></div>
+  <div class="loader-sub">Loading Issue N°001</div>
+</div>
+
+<!-- 进度条 -->
+<div class="progress" id="progress"></div>
+
+<!-- 粒子场（WebGL 就绪后自动停用） -->
+<canvas id="particles" aria-hidden="true"></canvas>
+
+<!-- WebGL 舞台：单渲染器，背景流场/封面粒子/作品雕塑分区复用 -->
+<canvas id="gl-stage" aria-hidden="true"></canvas>
+
+<!-- 光标跟随 -->
+<div class="cursor-dot" id="cursorDot" aria-hidden="true"></div>
+<div class="cursor-ring" id="cursorRing" aria-hidden="true"></div>
+
+<!-- 导航 -->
+<nav class="nav" id="nav">
+  <a href="#cover" class="nav-logo">陈彬<span class="acc">.</span></a>
+  <div class="nav-menu" id="navMenu">
+    <a href="#about">N°01 关于</a>
+    <a href="#skills">N°02 技能</a>
+    <a href="#messi">N°03 梅西</a>
+    <a href="#eason">N°04 陈奕迅</a>
+    <a href="#fit">N°05 健身</a>
+    <a href="#cert">N°06 认证</a>
+    <a href="#work">N°07 作品</a>
+    <a href="#contact">N°08 联系</a>
+  </div>
+  <div class="nav-meta">
+    <div>ISSUE N°001</div>
+    <div>2026 · 湛江</div>
+  </div>
+  <button class="nav-toggle" id="navToggle" aria-label="菜单">☰</button>
+</nav>
+
+<!-- 封面 Hero -->
+<section class="cover" id="cover">
+  <div class="cover-left">
+    <div class="cover-top">
+      <span>个人档案 · <span class="acc">PERSONAL FILE</span></span>
+      <span>2026</span>
+    </div>
+    <div class="cover-title">
+      <div class="cover-issue">Issue N°001 — 2026年夏季刊</div>
+      <h1 class="cover-h1">陈彬<span class="it">.</span></h1>
+      <div class="cover-sub"><em>Chen Bin</em> — 冒险者档案</div>
+      <div class="cover-tagline">
+        <strong>五邑大学</strong> 2026级准大一 · <strong>AI训练师</strong>（准确率98.5%）<br>
+        热爱健身、足球、陈奕迅，信奉「<strong>热情驱动成长</strong>」
+      </div>
+    </div>
+    <div class="cover-bottom">
+      <span>广东 · 湛江</span>
+      <span>ENFJ · 射手座</span>
+    </div>
+  </div>
+  <div class="cover-right">
+    <img src="./photo.jpg" alt="陈彬" class="cover-portrait" loading="eager" decoding="async" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22600%22 height=%22800%22%3E%3Crect width=%22600%22 height=%22800%22 fill=%22%23141414%22/%3E%3Ctext x=%2250%25%22 y=%2250%25%22 text-anchor=%22middle%22 dy=%22.3em%22 fill=%22%23E8B14A%22 font-size=%2280%22 font-style=%22italic%22%3E陈彬%3C/text%3E%3C/svg%3E'">
+    <div class="cover-label">
+      <div>摄影 / <span class="acc">SELF PORTRAIT</span></div>
+      <div>陈彬 · 2026</div>
+    </div>
+  </div>
+</section>
+
+<!-- 编辑前言 -->
+<section class="editorial">
+  <div class="editorial-grid">
+    <div class="editorial-label reveal">— 编辑前言</div>
+    <div>
+      <p class="editorial-text reveal d1">
+        这不是一份普通的简历，而是一本属于<span class="nm">陈彬</span>的个人档案杂志。<span class="it">八个专栏</span>，记录一个18岁少年对AI、健身、足球与音乐的全部热爱。
+      </p>
+      <div class="editorial-sig reveal d2">— 编辑部 · 2026年夏 · 湛江</div>
+    </div>
+  </div>
+</section>
+
+<!-- 目录 -->
+<section class="toc">
+  <div class="toc-grid">
+    <div class="toc-label reveal">— 目录</div>
+    <div class="toc-list">
+      <a href="#about" class="toc-item reveal d1"><span class="toc-num">N°01</span><span class="toc-title"><span class="nm">关于</span> <em>陈彬</em></span><span class="toc-page">P.03</span></a>
+      <a href="#skills" class="toc-item reveal d1"><span class="toc-num">N°02</span><span class="toc-title"><span class="nm">专业</span> <em>技能</em></span><span class="toc-page">P.05</span></a>
+      <a href="#messi" class="toc-item reveal d2"><span class="toc-num">N°03</span><span class="toc-title"><span class="nm">梅西</span> <em>专栏</em></span><span class="toc-page">P.07</span></a>
+      <a href="#eason" class="toc-item reveal d2"><span class="toc-num">N°04</span><span class="toc-title"><span class="nm">陈奕迅</span> <em>专栏</em></span><span class="toc-page">P.09</span></a>
+      <a href="#fit" class="toc-item reveal d3"><span class="toc-num">N°05</span><span class="toc-title"><span class="nm">力量</span> <em>训练</em></span><span class="toc-page">P.11</span></a>
+      <a href="#cert" class="toc-item reveal d3"><span class="toc-num">N°06</span><span class="toc-title"><span class="nm">资质</span> <em>认证</em></span><span class="toc-page">P.13</span></a>
+      <a href="#work" class="toc-item reveal d3"><span class="toc-num">N°07</span><span class="toc-title"><span class="nm">作品</span> <em>集</em></span><span class="toc-page">P.15</span></a>
+      <a href="#contact" class="toc-item reveal d3"><span class="toc-num">N°08</span><span class="toc-title"><span class="nm">联络</span> <em>方式</em></span><span class="toc-page">P.17</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- 数据栏 -->
+<section class="stats" style="padding:0">
+  <div class="stat reveal">
+    <div class="stat-num"><span data-count="98.5">0</span><span class="suf">%</span></div>
+    <div class="stat-label">AI标注准确率</div>
+  </div>
+  <div class="stat reveal d1">
+    <div class="stat-num"><span data-count="180">0</span><span class="suf">kg</span></div>
+    <div class="stat-label">硬拉 PR</div>
+  </div>
+  <div class="stat reveal d2">
+    <div class="stat-num"><span data-count="2">0</span></div>
+    <div class="stat-label">阿里云认证</div>
+  </div>
+  <div class="stat reveal d3">
+    <div class="stat-num"><span data-count="2026">0</span></div>
+    <div class="stat-label">五邑大学入学</div>
+  </div>
+</section>
+
+<!-- 装饰分隔 -->
+<div class="divider-art divider-1"></div>
+
+<!-- N°01 关于 -->
+<section class="col-about" id="about">
+  <div class="section-head">
+    <div>
+      <div class="section-num reveal">N°01 — About</div>
+      <h2 class="h-title reveal d1"><span class="nm">关于</span> <em>陈彬</em></h2>
+    </div>
+    <div class="h-meta reveal d2">
+      <div>专栏 · 人物特写</div>
+      <div class="ref">Ref. CB-2026-01</div>
+    </div>
+  </div>
+  <div class="col-about-grid">
+    <div class="col-about-img reveal d1">
+      <img src="./photo.jpg" alt="陈彬" loading="lazy" decoding="async" onerror="this.style.display='none'">
+      <div class="caption">— 陈彬 / 摄于 2026</div>
+    </div>
+    <div class="col-about-text reveal d2">
+      <p>我是<span class="nm">陈彬</span>，一名已被<strong>五邑大学</strong>录取的2026级准大一新生，来自广东湛江。</p>
+      <p>持有<strong>阿里云达摩院人工智能训练师（初级+高级）</strong>认证，标注准确率达<strong>98.5%</strong>，超质检标准3%。同时取得<strong>通义灵码AI编码实践</strong>认证。</p>
+      <p>课余热爱健身，硬拉达<strong>180kg</strong>；喜欢足球，是梅西球迷；也是陈奕迅的资深歌迷。相信热情与坚持能驱动持续成长。</p>
+      <div class="col-about-info">
+        <div class="info-row"><span class="k">姓名 / Name</span><span class="v">陈彬 Chen Bin</span></div>
+        <div class="info-row"><span class="k">学校 / School</span><span class="v">五邑大学 · 2026级</span></div>
+        <div class="info-row"><span class="k">籍贯 / From</span><span class="v">广东湛江</span></div>
+        <div class="info-row"><span class="k">邮箱 / Email</span><span class="v"><a href="mailto:2904705106@qq.com">2904705106@qq.com</a></span></div>
+        <div class="info-row"><span class="k">电话 / Tel</span><span class="v"><a href="tel:13437872447">13437872447</a></span></div>
+        <div class="info-row"><span class="k">MBTI</span><span class="v">ENFJ · 射手座</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- N°02 技能 -->
+<section class="col-skills" id="skills">
+  <div class="section-head">
+    <div>
+      <div class="section-num reveal">N°02 — Skills</div>
+      <h2 class="h-title reveal d1"><span class="nm">专业</span> <em>技能</em></h2>
+    </div>
+    <div class="h-meta reveal d2">
+      <div>专栏 · 能力清单</div>
+      <div class="ref">Ref. CB-2026-02</div>
+    </div>
+  </div>
+  <div class="skills-list" id="skillsList"></div>
+</section>
+
+<!-- 装饰分隔 -->
+<div class="divider-art divider-2"></div>
+
+<!-- N°03 梅西专栏 -->
+<section class="col-messi" id="messi">
+  <div class="section-head" style="margin-bottom:40px">
+    <div>
+      <div class="section-num reveal">N°03 — Messi</div>
+      <h2 class="h-title reveal d1"><span class="nm">梅西</span> <em>专栏</em></h2>
+    </div>
+    <div class="h-meta reveal d2">
+      <div>专栏 · 偶像致敬</div>
+      <div class="ref">Ref. CB-2026-03</div>
+    </div>
+  </div>
+  <div class="col-messi-grid">
+    <div class="col-messi-text">
+      <div class="quote-mark reveal">"</div>
+      <p class="col-messi-quote reveal d1">直到最后一刻，<br>你永远不知道<span class="nm">会发生什么</span>。</p>
+      <div class="col-messi-attr reveal d2">— <span class="acc">Lionel Messi</span> · 里奥·梅西</div>
+      <p class="col-messi-body reveal d3">
+        2022年卡塔尔世界杯决赛，梅西率领阿根廷夺冠。从落后到扳平，再到点球大战——<strong>直到最后一刻，你永远不知道会发生什么</strong>。这句话也是我人生的信条：无论高考、健身还是AI训练，坚持到最后一刻，奇迹才会发生。
+      </p>
+    </div>
+    <div class="messi-gallery reveal d2">
+      <div class="pic p1" onclick="this.querySelector('img').click&&(window.open(this.querySelector('img').src,'_blank'))">
+        <img src="2022夺冠.jpg" alt="梅西世界杯" loading="lazy" decoding="async">
+        <div class="lbl"><span class="acc">QATAR 2022</span> · 世界杯决赛</div>
+      </div>
+      <div class="pic p2">
+        <img src="巴塞罗那.jpg" alt="梅西巴萨" loading="lazy" decoding="async">
+        <div class="lbl"><span class="acc">BARÇA</span> · 巴塞罗那时代</div>
+      </div>
+      <div class="pic p3">
+        <img src="国家队.jpg" alt="梅西阿根廷" loading="lazy" decoding="async">
+        <div class="lbl"><span class="acc">ARGENTINA</span> · 国家队</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 装饰分隔 -->
+<div class="divider-art divider-3"></div>
+
+<!-- N°04 陈奕迅专栏 -->
+<section class="col-eason" id="eason">
+  <div class="section-head" style="margin-bottom:60px">
+    <div>
+      <div class="section-num reveal">N°04 — Eason</div>
+      <h2 class="h-title reveal d1"><span class="nm">陈奕迅</span> <em>专栏</em></h2>
+    </div>
+    <div class="h-meta reveal d2">
+      <div>专栏 · 歌词排版</div>
+      <div class="ref">Ref. CB-2026-04</div>
+    </div>
+  </div>
+  <div class="col-eason-grid">
+    <div class="col-eason-lyric" id="easonLyric">
+      <span class="line"><span class="word"><span class="nm">若</span></span><span class="word"><em>你</em></span><span class="word"><span class="nm">喜欢</span></span><span class="word"><span class="acc">怪人</span></span></span>
+      <span class="line"><span class="word"><em>其实</em></span><span class="word"><span class="nm">我</span></span><span class="word"><em>很</em></span><span class="word"><span class="acc">美</span></span></span>
+    </div>
+    <div class="col-eason-attr reveal d2">— <span class="acc">陈奕迅</span> ·《打回原形》</div>
+    <p class="col-eason-body reveal d3">
+      陈奕迅的歌陪伴我度过无数个夜晚。《葡萄成熟时》教我等待，《十年》教我释怀，《任我行》教我勇敢。而《打回原形》的这句歌词，是我最喜欢的——<strong>接受自己的不完美，做自己就是最美</strong>。
+    </p>
+    <div class="eason-gallery reveal d3">
+      <div class="pic">
+        <img src="红馆.jpg" alt="陈奕迅演唱会" loading="lazy" decoding="async">
+        <div class="lbl"><span class="acc">LIVE</span> · 红馆演唱会</div>
+      </div>
+      <div class="pic">
+        <img src="时尚.jpg" alt="陈奕迅封面" loading="lazy" decoding="async">
+        <div class="lbl"><span class="acc">COVER</span> · 时尚大片</div>
+      </div>
+      <div class="pic">
+        <img src="经典.jpg" alt="陈奕迅时尚" loading="lazy" decoding="async">
+        <div class="lbl"><span class="acc">STYLE</span> · 经典造型</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 装饰分隔 -->
+<div class="divider-art divider-4"></div>
+
+<!-- N°05 健身 -->
+<section class="col-fit" id="fit">
+  <div class="section-head">
+    <div>
+      <div class="section-num reveal">N°05 — Fitness</div>
+      <h2 class="h-title reveal d1"><span class="nm">力量</span> <em>训练</em></h2>
+    </div>
+    <div class="h-meta reveal d2">
+      <div>专栏 · 数据可视化</div>
+      <div class="ref">Ref. CB-2026-05</div>
+    </div>
+  </div>
+  <div class="col-fit-grid">
+    <div class="col-fit-num reveal d1"><span data-count="180">0</span><span class="unit">kg</span></div>
+    <div class="col-fit-text">
+      <div class="fit-label reveal d1">— 硬拉个人记录 / DEADLIFT PR</div>
+      <h3 class="reveal d2"><span class="nm">系统化</span> <em>周期训练</em></h3>
+      <p class="reveal d2">每周 <strong>4-5次</strong>系统训练，深蹲、卧推、硬拉三大项全面进阶。</p>
+      <p class="reveal d3">健身不只是锻炼身体，更是锻炼<strong>意志力</strong>。每一次突破极限，都是对自我的超越。</p>
+      <div class="col-fit-stats reveal d3">
+        <div class="fit-stat"><span class="n">4-5</span><span class="l">次/周</span></div>
+        <div class="fit-stat"><span class="n">180</span><span class="l">kg 硬拉</span></div>
+        <div class="fit-stat"><span class="n">3+</span><span class="l">年训练</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="ronnie-row reveal d3">
+    <div class="ronnie-label">— Inspiration / 精神偶像</div>
+    <h4 class="ronnie-title"><span class="nm">罗尼·</span><em>库尔曼</em> — 8届奥林匹亚先生</h4>
+    <div class="ronnie-grid">
+      <div class="pic">
+        <img src="最肌造型.jpg" alt="罗尼库尔曼最肌造型" loading="lazy" decoding="async">
+        <div class="lbl"><span class="acc">POSE</span> · 最肌造型</div>
+      </div>
+      <div class="pic">
+        <img src="拜佛.jpg" alt="罗尼库尔曼硬拉" loading="lazy" decoding="async">
+        <div class="lbl"><span class="acc">DEADLIFT</span> · 拜佛</div>
+      </div>
+      <div class="pic">
+        <img src="背展双二头.jpg" alt="罗尼库尔曼背展" loading="lazy" decoding="async">
+        <div class="lbl"><span class="acc">BACK</span> · 背展双二头</div>
+      </div>
+      <div class="pic">
+        <img src="奥林匹亚先生.jpg" alt="罗尼库尔曼奖杯" loading="lazy" decoding="async">
+        <div class="lbl"><span class="acc">8×</span> · 奥林匹亚先生</div>
+      </div>
+    </div>
+    <blockquote class="ronnie-quote">"Everybody wants to be a bodybuilder, but <span class="nm">nobody wants to lift no heavy-ass weights</span>."</blockquote>
+    <div class="ronnie-quote-attr">— <span class="acc">RONNIE COLEMAN</span> · 罗尼·库尔曼</div>
+  </div>
+</section>
+
+<!-- N°06 认证 -->
+<section class="col-cert" id="cert">
+  <div class="section-head">
+    <div>
+      <div class="section-num reveal">N°06 — Cert</div>
+      <h2 class="h-title reveal d1"><span class="nm">资质</span> <em>认证</em></h2>
+    </div>
+    <div class="h-meta reveal d2">
+      <div>专栏 · 已获认证</div>
+      <div class="ref">Ref. CB-2026-06</div>
+    </div>
+  </div>
+  <div class="cert-grid">
+    <div class="cert-card reveal d1">
+      <div class="cert-stamp">VERIFIED</div>
+      <div class="cert-no">N°001 / CERT-AI-01</div>
+      <div class="cert-name">人工智能训练师</div>
+      <div class="cert-issuer">阿里云达摩院 · 初级+高级</div>
+      <p class="cert-desc">掌握数据标注全流程，准确率达98.5%，超质检标准3%。涵盖图像、文本、语音多模态标注。</p>
+      <div class="cert-stat"><span class="k">准确率</span><span class="v">98.5%</span></div>
+    </div>
+    <div class="cert-card reveal d2">
+      <div class="cert-stamp">VERIFIED</div>
+      <div class="cert-no">N°002 / CERT-AI-02</div>
+      <div class="cert-name">通义灵码AI编码</div>
+      <div class="cert-issuer">Apsara Clouder · 专项认证</div>
+      <p class="cert-desc">基于通义灵码的高效AI编码实践，掌握AI辅助开发全流程，提升编码效率与代码质量。</p>
+      <div class="cert-stat"><span class="k">认证级别</span><span class="v">专项</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- N°07 作品集 -->
+<section class="col-work" id="work">
+  <div class="section-head">
+    <div>
+      <div class="section-num reveal">N°07 — Work</div>
+      <h2 class="h-title reveal d1"><span class="nm">作品</span> <em>集</em></h2>
+    </div>
+    <div class="h-meta reveal d2">
+      <div>专栏 · 影像档案</div>
+      <div class="ref">Ref. CB-2026-07</div>
+    </div>
+  </div>
+  <div class="work-stage" id="workStage" aria-hidden="true"><canvas id="gl-sculpt"></canvas></div>
+  <div class="work-grid reveal d3" id="workGrid"></div>
+</section>
+
+<!-- N°08 联系/封底 -->
+<section class="colophon" id="contact">
+  <div class="colophon-mark reveal">N°08 — COLOPHON · 版权页</div>
+  <h2 class="colophon-title reveal d1">让我们一起<span class="it">创造</span></h2>
+  <a href="mailto:2904705106@qq.com" class="colophon-email reveal d2">2904705106@qq.com</a>
+  <div class="colophon-info reveal d3">
+    <a href="tel:13437872447">📞 13437872447</a>
+    <span>📍 广东湛江</span>
+    <span>🎓 五邑大学 2026</span>
+    <span>✉️ ENFJ · 射手座</span>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="footer">
+  <div>© 2026 陈彬 · CHEN BIN · ALL RIGHTS RESERVED</div>
+  <div>"若你喜欢怪人，其实我很美。" — 陈奕迅</div>
+  <div>Issue N°001 · Printed in 湛江</div>
+</footer>
+
+<!-- 返回顶部 -->
+<button class="back-top" id="backTop" aria-label="返回顶部">↑</button>
+
+<!-- 灯箱 -->
+<div class="lightbox" id="lightbox">
+  <button class="lb-close" id="lbClose" aria-label="关闭">✕</button>
+  <button class="lb-nav prev" id="lbPrev" aria-label="上一张">‹</button>
+  <img id="lbImg" src="" alt="">
+  <button class="lb-nav next" id="lbNext" aria-label="下一张">›</button>
+  <div class="lb-caption" id="lbCaption"></div>
+</div>
+
+<script>
+(function(){
+  'use strict';
+
+  // 全局错误处理
+  window.addEventListener('error', function(e){
+    console.error('JS Error:', e.message);
+    var loader = document.getElementById('loader');
+    if(loader) loader.classList.add('hide');
+  });
+
+  // ===== 1. 加载页隐藏 =====
+  function hideLoader(){
+    var l = document.getElementById('loader');
+    if(l) l.classList.add('hide');
+  }
+  if(document.readyState === 'complete'){
+    setTimeout(hideLoader, 700);
+  } else {
+    window.addEventListener('load', function(){ setTimeout(hideLoader, 700); });
+  }
+  setTimeout(hideLoader, 3500);
+
+  // ===== 2. 滚动进度 + 返回顶部 + 导航隐藏 =====
+  var progress = document.getElementById('progress');
+  var backTop = document.getElementById('backTop');
+  var nav = document.getElementById('nav');
+  var lastScroll = 0;
+  function onScroll(){
+    var st = window.scrollY;
+    var h = document.documentElement.scrollHeight - window.innerHeight;
+    if(h > 0) progress.style.width = (st / h * 100) + '%';
+    backTop.classList.toggle('show', st > 600);
+    // 导航向下滚动时隐藏，向上显示
+    if(st > 200 && st > lastScroll + 5){
+      nav.classList.add('hide');
+    } else if(st < lastScroll - 5){
+      nav.classList.remove('hide');
+    }
+    lastScroll = st;
+  }
+  window.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+  backTop.addEventListener('click', function(){ window.scrollTo({top:0, behavior:'smooth'}); });
+
+  // ===== 3. 移动端菜单 =====
+  var navToggle = document.getElementById('navToggle');
+  var navMenu = document.getElementById('navMenu');
+  if(navToggle && navMenu){
+    navToggle.addEventListener('click', function(){ navMenu.classList.toggle('open'); });
+    navMenu.querySelectorAll('a').forEach(function(a){
+      a.addEventListener('click', function(){ navMenu.classList.remove('open'); });
+    });
+  }
+
+  // ===== 4. 滚动揭示 =====
+  var reveals = document.querySelectorAll('.reveal');
+  if('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){
+          en.target.classList.add('in');
+          io.unobserve(en.target);
+        }
+      });
+    }, {threshold: 0.12, rootMargin: '0px 0px -40px 0px'});
+    reveals.forEach(function(el){ io.observe(el); });
+  } else {
+    reveals.forEach(function(el){ el.classList.add('in'); });
+  }
+
+  // ===== 5. 数字计数（IntersectionObserver 驱动 + 兜底强制触发） =====
+  var counters = document.querySelectorAll('[data-count]');
+  function animateCounter(el){
+    var target = parseFloat(el.getAttribute('data-count'));
+    var isFloat = target % 1 !== 0;
+    var start = 0, dur = 1800, t0 = performance.now();
+    function step(now){
+      var p = Math.min((now - t0) / dur, 1);
+      var eased = 1 - Math.pow(1 - p, 3);
+      var val = start + (target - start) * eased;
+      el.textContent = isFloat ? val.toFixed(1) : Math.floor(val);
+      if(p < 1) requestAnimationFrame(step);
+      else el.textContent = isFloat ? target.toFixed(1) : target;
+    }
+    requestAnimationFrame(step);
+  }
+  if('IntersectionObserver' in window){
+    var counterIO = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){
+          animateCounter(en.target);
+          counterIO.unobserve(en.target);
+        }
+      });
+    }, {threshold: 0.3, rootMargin: '0px 0px -40px 0px'});
+    counters.forEach(function(el){ counterIO.observe(el); });
+    // 兜底：加载 2.5s 后强制触发所有可见计数器（应对小屏/快速滚动场景）
+    setTimeout(function(){
+      counters.forEach(function(el){
+        var r = el.getBoundingClientRect();
+        if(r.top < window.innerHeight && r.bottom > 0){
+          animateCounter(el);
+          try { counterIO.unobserve(el); } catch(e){}
+        }
+      });
+    }, 2500);
+    // 再兜底：滚动结束时检查一次
+    var scrollTimer = null;
+    window.addEventListener('scroll', function(){
+      if(scrollTimer) return;
+      scrollTimer = setTimeout(function(){
+        counters.forEach(function(el){
+          var r = el.getBoundingClientRect();
+          if(r.top < window.innerHeight - 20 && el.textContent === '0'){
+            animateCounter(el);
+            try { counterIO.unobserve(el); } catch(e){}
+          }
+        });
+        scrollTimer = null;
+      }, 150);
+    }, {passive:true});
+  } else {
+    counters.forEach(function(el){ animateCounter(el); });
+  }
+
+  // ===== 6. 技能列表 =====
+  var skills = [
+    {name:'AI数据标注', en:'Data Annotation', desc:'阿里云达摩院认证 · 准确率98.5%', pct:'95%'},
+    {name:'通义灵码编码', en:'AI Coding', desc:'Apsara Clouder认证 · AI辅助编码', pct:'85%'},
+    {name:'提示词工程', en:'Prompt Engineering', desc:'ChatGPT · Midjourney · 内容生成', pct:'88%'},
+    {name:'PPT设计', en:'Slide Design', desc:'信息图表 · 数据可视化 · 排版', pct:'90%'},
+    {name:'视频剪辑', en:'Video Editing', desc:'剪映专业版 · 全流程创作', pct:'82%'},
+    {name:'力量训练', en:'Strength Training', desc:'硬拉180kg · 系统化周期', pct:'92%'}
+  ];
+  var skillsList = document.getElementById('skillsList');
+  if(skillsList){
+    skills.forEach(function(s, i){
+      var row = document.createElement('div');
+      row.className = 'skill-row reveal d' + ((i % 3) + 1);
+      var numStr = (i + 1 < 10 ? '0' : '') + (i + 1);
+      row.innerHTML = 
+        '<div class="skill-no">N°' + numStr + '</div>' +
+        '<div class="skill-name"><span class="nm">' + s.name + '</span> <em>' + s.en + '</em></div>' +
+        '<div class="skill-desc">' + s.desc + '</div>' +
+        '<div class="skill-pct">' + s.pct + '</div>';
+      skillsList.appendChild(row);
+    });
+    if('IntersectionObserver' in window){
+      skillsList.querySelectorAll('.reveal').forEach(function(el){ io.observe(el); });
+    } else {
+      skillsList.querySelectorAll('.reveal').forEach(function(el){ el.classList.add('in'); });
+    }
+  }
+
+  // ===== 7. 陈奕迅歌词动画 =====
+  var easonLyric = document.getElementById('easonLyric');
+  if(easonLyric){
+    if('IntersectionObserver' in window){
+      var ioLyric = new IntersectionObserver(function(entries){
+        entries.forEach(function(en){
+          if(en.isIntersecting){
+            easonLyric.classList.add('in');
+            ioLyric.unobserve(en.target);
+          }
+        });
+      }, {threshold: 0.3});
+      ioLyric.observe(easonLyric);
+    } else {
+      easonLyric.classList.add('in');
+    }
+  }
+
+  // ===== 8. 作品集 + 灯箱 =====
+  var items = [
+    {src:'1.jpg', t:'成就 ①'}, {src:'2.jpg', t:'成就 ②'},
+    {src:'3.jpg', t:'成就 ③'}, {src:'4.jpg', t:'成就 ④'},
+    {src:'5.jpg', t:'成就 ⑤'}, {src:'6.jpg', t:'成就 ⑥'},
+    {src:'7.jpg', t:'成就 ⑦'}, {src:'8.png', t:'成就 ⑧'},
+    {src:'9.png', t:'成就 ⑨'}, {src:'10.png', t:'成就 ⑩'},
+    {src:'11.png', t:'成就 ⑪'}, {src:'12.png', t:'成就 ⑫'},
+    {src:'足球.jpg', t:'⚽ 足球'},
+    {src:'photo.jpg', t:'个人照片'},
+    {src:'项目.jpg', t:'项目实践'},
+    {src:'ican.png', t:'ICAN 竞赛项目'},
+    {src:'省一.png', t:'省级一等奖证书'},
+    {src:'国三.png', t:'国家级三等奖证书'}
+  ];
+  var workGrid = document.getElementById('workGrid');
+  var fallback = 'data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22400%22 height=%22500%22%3E%3Crect width=%22400%22 height=%22500%22 fill=%22%23141414%22/%3E%3Ctext x=%2250%25%22 y=%2250%25%22 text-anchor=%22middle%22 dy=%22.3em%22 fill=%22%235A554D%22 font-size=%2240%22%3E📷%3C/text%3E%3C/svg%3E';
+  
+  if(workGrid){
+    items.forEach(function(it, idx){
+      var item = document.createElement('div');
+      item.className = 'work-item';
+      var numStr = (idx + 1 < 10 ? '0' : '') + (idx + 1);
+      item.innerHTML = 
+        '<img src="' + it.src + '" alt="' + it.t + '" loading="lazy" decoding="async" onerror="this.src=\'' + fallback + '\'">' +
+        '<div class="work-overlay"><div class="no">N°' + numStr + ' / 2026</div><div class="t">' + it.t + '</div></div>';
+      item.addEventListener('click', function(){ openLb(idx); });
+      workGrid.appendChild(item);
+    });
+  }
+
+  var lightbox = document.getElementById('lightbox');
+  var lbImg = document.getElementById('lbImg');
+  var lbCaption = document.getElementById('lbCaption');
+  var lbIdx = 0;
+  
+  function openLb(i){
+    lbIdx = i;
+    showLb();
+    lightbox.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+  function showLb(){
+    var it = items[lbIdx];
+    if(!it) return;
+    lbImg.src = it.src;
+    lbImg.onerror = function(){ this.src = fallback; };
+    var numStr = (lbIdx + 1 < 10 ? '0' : '') + (lbIdx + 1);
+    lbCaption.textContent = 'N°' + numStr + ' · ' + it.t;
+  }
+  function closeLb(){
+    lightbox.classList.remove('open');
+    document.body.style.overflow = '';
+  }
+  function lbStep(d){
+    lbIdx = (lbIdx + d + items.length) % items.length;
+    showLb();
+  }
+  
+  var lbClose = document.getElementById('lbClose');
+  var lbPrev = document.getElementById('lbPrev');
+  var lbNext = document.getElementById('lbNext');
+  if(lbClose) lbClose.addEventListener('click', closeLb);
+  if(lbPrev) lbPrev.addEventListener('click', function(){ lbStep(-1); });
+  if(lbNext) lbNext.addEventListener('click', function(){ lbStep(1); });
+  if(lightbox) lightbox.addEventListener('click', function(e){ if(e.target === lightbox) closeLb(); });
+  
+  document.addEventListener('keydown', function(e){
+    if(!lightbox.classList.contains('open')) return;
+    if(e.key === 'Escape') closeLb();
+    else if(e.key === 'ArrowLeft') lbStep(-1);
+    else if(e.key === 'ArrowRight') lbStep(1);
+  });
+
+  // ===== 15. 粒子场 =====
+  var pcanvas = document.getElementById('particles');
+  if(pcanvas && !window.matchMedia('(prefers-reduced-motion:reduce)').matches){
+    var pctx = pcanvas.getContext('2d');
+    var particles = [];
+    var pmouse = {x:-1000, y:-1000};
+    var PCOUNT = window.innerWidth < 820 ? 25 : 55;
+    function pResize(){ pcanvas.width = window.innerWidth; pcanvas.height = window.innerHeight; }
+    pResize();
+    window.addEventListener('resize', pResize);
+    for(var pi = 0; pi < PCOUNT; pi++){
+      particles.push({
+        x: Math.random() * pcanvas.width,
+        y: Math.random() * pcanvas.height,
+        vx: (Math.random() - .5) * .25,
+        vy: (Math.random() - .5) * .2 - .05,
+        r: Math.random() * 1.4 + .4,
+        o: Math.random() * .4 + .08
+      });
+    }
+    window.addEventListener('mousemove', function(e){ pmouse.x = e.clientX; pmouse.y = e.clientY; });
+    function pAnimate(){
+      if(window.__glReady){ pcanvas.style.display='none'; return; }
+      pctx.clearRect(0, 0, pcanvas.width, pcanvas.height);
+      for(var i = 0; i < particles.length; i++){
+        var p = particles[i];
+        p.x += p.vx; p.y += p.vy;
+        var dx = pmouse.x - p.x, dy = pmouse.y - p.y;
+        var dist = Math.sqrt(dx*dx + dy*dy);
+        if(dist < 130){ p.x += dx * .0015; p.y += dy * .0015; }
+        if(p.x < 0) p.x = pcanvas.width;
+        if(p.x > pcanvas.width) p.x = 0;
+        if(p.y < 0) p.y = pcanvas.height;
+        if(p.y > pcanvas.height) p.y = 0;
+        pctx.beginPath();
+        pctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        pctx.fillStyle = 'rgba(232,177,74,' + p.o + ')';
+        pctx.fill();
+      }
+      requestAnimationFrame(pAnimate);
+    }
+    pAnimate();
+  }
+
+  // ===== 16. 光标跟随 =====
+  var cdot = document.getElementById('cursorDot');
+  var cring = document.getElementById('cursorRing');
+  if(cdot && cring && window.innerWidth > 820 && !window.matchMedia('(prefers-reduced-motion:reduce)').matches){
+    var cmx = 0, cmy = 0, crx = 0, cry = 0;
+    document.addEventListener('mousemove', function(e){
+      cmx = e.clientX; cmy = e.clientY;
+      cdot.style.left = cmx + 'px';
+      cdot.style.top = cmy + 'px';
+    });
+    (function cFollow(){
+      crx += (cmx - crx) * .15;
+      cry += (cmy - cry) * .15;
+      cring.style.left = crx + 'px';
+      cring.style.top = cry + 'px';
+      requestAnimationFrame(cFollow);
+    })();
+    document.querySelectorAll('a, button, .pic, .cert-card, .toc-item, .nav-logo').forEach(function(el){
+      el.addEventListener('mouseenter', function(){ cring.classList.add('hover'); });
+      el.addEventListener('mouseleave', function(){ cring.classList.remove('hover'); });
+    });
+  }
+
+  // ===== 17. 磁吸效果 =====
+  if(window.innerWidth > 820 && !window.matchMedia('(prefers-reduced-motion:reduce)').matches){
+    document.querySelectorAll('.back-top, .nav-logo').forEach(function(el){
+      el.addEventListener('mousemove', function(e){
+        var r = el.getBoundingClientRect();
+        var x = e.clientX - r.left - r.width / 2;
+        var y = e.clientY - r.top - r.height / 2;
+        el.style.transform = 'translate(' + (x * .2) + 'px,' + (y * .2) + 'px)';
+      });
+      el.addEventListener('mouseleave', function(){ el.style.transform = ''; });
+    });
+  }
+
+  console.log('%c陈彬 · Issue N°001 · 个人档案', 'color:#E8B14A;font-size:14px;font-weight:bold;font-style:italic;');
+})();
+</script>
+
+<!-- WebGL 动效层：UMD + classic 脚本，双击 file:// 打开也能运行 -->
+<script src="./js/vendor/three.min.js"></script>
+<script src="./js/webgl/portrait-data.js"></script>
+<script src="./js/webgl/bg.js"></script>
+<script src="./js/webgl/particles.js"></script>
+<script src="./js/webgl/sculpture.js"></script>
+<script src="./js/webgl/main.js"></script>
+<script src="./js/webgl/tilt.js"></script>
+<script>
+// 诊断兜底：3 秒后模块仍未执行则标记 no-exec（供验收读取 data-gl）
+setTimeout(function(){
+  var r = document.documentElement;
+  if(!r.dataset.gl) r.dataset.gl = 'no-exec';
+  if(!r.dataset.tilt) r.dataset.tilt = 'off';
+}, 3000);
+</script>
+</body>
+</html>
